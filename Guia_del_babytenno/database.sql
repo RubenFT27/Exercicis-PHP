@@ -92,8 +92,8 @@ CREATE TABLE valoraciones (
 -- Contraseña mod@test.com y usuari@test.com: 12345678
 INSERT INTO usuarios (nombre, email, password, rol, fecha_registro) VALUES
 ('Lotus Central', 'admin@test.com', '$2y$10$9vN5Ei2pxmhLU2toGnL2netfgPjfbKjjmtmNYrUTFZyEkuopYt/.6', 'lotus', '2026-01-10 10:00:00'),
-('Cefalón Simaris', 'mod@test.com', '$$2y$10$9i7M5WgpY8vI5WeoMqLgROSXfoEikT4jBpR.rJPOKIA8m/ruq9ybe', 'cefalon', '2026-02-01 12:00:00'),
-('BabyExcalibur', 'usuari@test.com', '$$2y$10$9i7M5WgpY8vI5WeoMqLgROSXfoEikT4jBpR.rJPOKIA8m/ruq9ybe', 'babytenno', '2026-02-15 14:30:00');
+('Cefalón Simaris', 'mod@test.com', '$2y$10$9i7M5WgpY8vI5WeoMqLgROSXfoEikT4jBpR.rJPOKIA8m/ruq9ybe', 'cefalon', '2026-02-01 12:00:00'),
+('BabyExcalibur', 'usuari@test.com', '$2y$10$9i7M5WgpY8vI5WeoMqLgROSXfoEikT4jBpR.rJPOKIA8m/ruq9ybe', 'babytenno', '2026-02-15 14:30:00');
 
 -- 2. Categorías (2 registros)
 INSERT INTO categorias (nombre, descripcion) VALUES
