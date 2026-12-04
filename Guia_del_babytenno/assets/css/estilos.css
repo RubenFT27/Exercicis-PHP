@@ -270,3 +270,142 @@ button.btn-primario {
     background-color: #2a374f;
     color: #e6edf3;
 }
+
+/* =======================================================
+   ESTILOS FASE 4 - PANEL PRINCIPAL (acces.php) Y ROLES
+   ======================================================= */
+
+/* Banner superior de bienvenida */
+.banner-panel {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-left: 4px solid #d4af37;
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.banner-texto {
+    max-width: 720px;
+}
+
+.banner-texto h2 {
+    color: #d4af37;
+    margin-bottom: 6px;
+    font-size: 1.5rem;
+}
+
+.banner-texto p {
+    color: #9aa7b8;
+    font-size: 0.98rem;
+}
+
+.banner-rango {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #0f141e;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid #2a374f;
+}
+
+.etiqueta-rango {
+    font-size: 0.85rem;
+    color: #9aa7b8;
+}
+
+/* Secciones del dashboard */
+.bloque-panel {
+    margin-bottom: 36px;
+}
+
+.bloque-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #2a374f;
+    font-size: 1.2rem;
+    color: #e6edf3;
+}
+
+/* Fila de contadores reales (métricas) */
+.grid-metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.tarjeta-metrica {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-top: 3px solid #64748b;
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tarjeta-metrica.metrica-mod {
+    border-top-color: #2563eb;
+}
+
+.tarjeta-metrica.metrica-admin {
+    border-top-color: #d4af37;
+}
+
+.numero-metrica {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #e6edf3;
+    line-height: 1.2;
+}
+
+.etiqueta-metrica {
+    font-size: 0.88rem;
+    color: #9aa7b8;
+}
+
+/* Tarjetas de acciones dentro de .grid-tarjetas */
+.tarjeta-panel {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.tarjeta-panel h4 {
+    color: #e6edf3;
+    font-size: 1.1rem;
+}
+
+.tarjeta-panel p {
+    color: #9aa7b8;
+    font-size: 0.93rem;
+    flex-grow: 1;
+}
+
+.tarjeta-panel a {
+    align-self: flex-start;
+}
+
+/* Diferenciación visual de los bloques restringidos por rol */
+.bloque-moderacion .tarjeta-panel {
+    border-left: 3px solid #2563eb;
+}
+
+.bloque-admin .tarjeta-panel {
+    border-left: 3px solid #d4af37;
+}
