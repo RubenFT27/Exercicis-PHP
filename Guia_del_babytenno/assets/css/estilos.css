@@ -409,3 +409,530 @@ button.btn-primario {
 .bloque-admin .tarjeta-panel {
     border-left: 3px solid #d4af37;
 }
+
+/* =======================================================
+   ESTILOS FASE 5 - CATÁLOGO DE GUÍAS Y CATEGORÍAS
+   ======================================================= */
+
+/* Cabecera común de cada módulo interno */
+.cabecera-modulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #2a374f;
+}
+
+.cabecera-modulo h2 {
+    color: #d4af37;
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+}
+
+.subtitulo-modulo {
+    color: #9aa7b8;
+    font-size: 0.95rem;
+}
+
+.acciones-modulo {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.enlace-volver {
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.enlace-volver:hover {
+    text-decoration: underline;
+}
+
+/* Botones de peligro y acciones compactas */
+.btn-peligro {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 5px;
+    background-color: #b91c1c;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.btn-peligro:hover {
+    background-color: #dc2626;
+}
+
+.btn-tabla {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 4px;
+    border: 1px solid #2a374f;
+    background-color: #0f141e;
+    color: #e6edf3;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.btn-tabla:hover {
+    border-color: #d4af37;
+    color: #d4af37;
+}
+
+.btn-tabla-peligro {
+    border-color: #7f1d1d;
+    color: #fca5a5;
+}
+
+.btn-tabla-peligro:hover {
+    background-color: #7f1d1d;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+/* Formularios amplios (crear/editar guía y categorías) */
+.caja-formulario-amplia {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 26px;
+    margin-bottom: 30px;
+}
+
+.caja-formulario-amplia h3 {
+    color: #d4af37;
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+}
+
+.campo-form select,
+.campo-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    border-radius: 5px;
+    color: #e6edf3;
+    font-size: 0.98rem;
+    font-family: inherit;
+}
+
+.campo-form textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.campo-form select:focus,
+.campo-form textarea:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+.campo-form input[type="file"] {
+    padding: 8px;
+    background-color: #0f141e;
+    border: 1px dashed #2a374f;
+    cursor: pointer;
+}
+
+.fila-dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.ayuda-campo {
+    display: block;
+    margin-top: 6px;
+    color: #9aa7b8;
+    font-size: 0.85rem;
+}
+
+.acciones-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* Vista previa de portada en editar.php y eliminar.php */
+.vista-previa-imagen {
+    margin-top: 8px;
+    max-width: 320px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #2a374f;
+}
+
+.vista-previa-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: cover;
+}
+
+/* Cajas de confirmación de borrado en PHP puro */
+.caja-confirmacion {
+    background-color: #2a161b;
+    border: 1px solid #dc2626;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 28px;
+}
+
+.caja-confirmacion h3 {
+    color: #fca5a5;
+    margin-bottom: 10px;
+}
+
+.caja-confirmacion p {
+    margin-bottom: 16px;
+    color: #f3d5d5;
+}
+
+.resumen-confirmacion {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 6px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.resumen-confirmacion h4 {
+    color: #e6edf3;
+    font-size: 1.15rem;
+    margin: 10px 0 6px;
+}
+
+.acciones-confirmacion {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Tablas de datos (categorias.php y futuros módulos) */
+.bloque-tabla {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.bloque-tabla h3 {
+    color: #e6edf3;
+    margin-bottom: 16px;
+    font-size: 1.15rem;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.tabla-datos th,
+.tabla-datos td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #2a374f;
+}
+
+.tabla-datos th {
+    background-color: #0f141e;
+    color: #d4af37;
+    font-weight: 600;
+}
+
+.tabla-datos tbody tr:hover {
+    background-color: #1c283b;
+}
+
+.celda-acciones {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.badge-contador {
+    display: inline-block;
+    min-width: 28px;
+    text-align: center;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    color: #d4af37;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+/* Estado vacío reutilizable */
+.estado-vacio {
+    background-color: #161f2e;
+    border: 1px dashed #2a374f;
+    border-radius: 8px;
+    padding: 36px 20px;
+    text-align: center;
+    color: #9aa7b8;
+}
+
+.estado-vacio p {
+    margin-bottom: 16px;
+}
+
+/* Catálogo de guías en tarjetas (guias/listar.php) */
+.grid-guias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 22px;
+}
+
+.tarjeta-guia {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-guia-portada {
+    height: 175px;
+    background-color: #0f141e;
+    border-bottom: 1px solid #2a374f;
+    overflow: hidden;
+}
+
+.tarjeta-guia-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tarjeta-guia-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #161f2e 0%, #0f141e 100%);
+    color: #d4af37;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    padding: 15px;
+    text-align: center;
+}
+
+.tarjeta-guia-cuerpo {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 10px;
+}
+
+.tarjeta-guia-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.badge-categoria,
+.badge-dificultad {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-categoria {
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    color: #d4af37;
+}
+
+.dif-principiante {
+    background-color: #132a1e;
+    color: #86efac;
+    border: 1px solid #16a34a;
+}
+
+.dif-intermedio {
+    background-color: #2e2410;
+    color: #fde047;
+    border: 1px solid #ca8a04;
+}
+
+.dif-avanzado {
+    background-color: #2a161b;
+    color: #fca5a5;
+    border: 1px solid #dc2626;
+}
+
+.tarjeta-guia-titulo {
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+.tarjeta-guia-titulo a {
+    color: #e6edf3;
+    text-decoration: none;
+}
+
+.tarjeta-guia-titulo a:hover {
+    color: #d4af37;
+}
+
+.tarjeta-guia-resumen {
+    color: #9aa7b8;
+    font-size: 0.92rem;
+    flex-grow: 1;
+}
+
+.tarjeta-guia-autor {
+    color: #8b949e;
+    font-size: 0.84rem;
+}
+
+.tarjeta-guia-acciones {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid #2a374f;
+}
+
+/* Paginación en PHP puro */
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.btn-pagina {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 5px;
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    color: #e6edf3;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+a.btn-pagina:hover {
+    border-color: #d4af37;
+    color: #d4af37;
+}
+
+.pagina-activa {
+    background-color: #d4af37;
+    border-color: #d4af37;
+    color: #0f141e;
+    font-weight: bold;
+}
+
+.pagina-deshabilitada {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* Vista de lectura detallada (guias/ver.php) */
+.articulo-guia {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 28px;
+}
+
+.articulo-guia-cabecera {
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #2a374f;
+}
+
+.articulo-guia-titulo {
+    color: #d4af37;
+    font-size: 1.85rem;
+    margin: 12px 0 10px;
+    line-height: 1.25;
+}
+
+.articulo-guia-resumen {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+}
+
+.articulo-guia-autor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    color: #9aa7b8;
+    font-size: 0.9rem;
+}
+
+.articulo-guia-portada {
+    margin-bottom: 24px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #2a374f;
+    background-color: #0f141e;
+}
+
+.articulo-guia-img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.articulo-guia-contenido {
+    color: #e6edf3;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    word-wrap: break-word;
+}
+
+/* Bloque reservado para valoraciones (Fase 7) */
+.bloque-valoraciones-futuro {
+    background-color: #161f2e;
+    border: 1px dashed #2a374f;
+    border-radius: 8px;
+    padding: 22px 26px;
+}
+
+.bloque-valoraciones-futuro h3 {
+    color: #d4af37;
+    margin-bottom: 6px;
+    font-size: 1.15rem;
+}
