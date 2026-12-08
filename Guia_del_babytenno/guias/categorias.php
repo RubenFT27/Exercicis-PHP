@@ -201,7 +201,7 @@ if (isset($_GET['editar'])) {
     mysqli_stmt_bind_param($stmt_ed, 'i', $id_editar);
     mysqli_stmt_execute($stmt_ed);
     $res_ed = mysqli_stmt_get_result($stmt_ed);
-    $categoria_editar = mysqli_fetch_assoc($res_ed);
+    $categotcria_editar = mysqli_fetch_assoc($res_ed);
     mysqli_stmt_close($stmt_ed);
 
     if (!$categoria_editar) {
