@@ -936,3 +936,52 @@ a.btn-pagina:hover {
     margin-bottom: 6px;
     font-size: 1.15rem;
 }
+
+/* =======================================================
+   ESTILOS FASE 6 - ARSENAL PERSONALIZADO
+   ======================================================= */
+
+/* Insignias de tipo de equipamiento (mi_arsenal.php y eliminar.php) */
+.badge-tipo {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tipo-warframe {
+    background-color: #2e2410;
+    color: #f3d266;
+    border: 1px solid #d4af37;
+}
+
+.tipo-primaria {
+    background-color: #16253b;
+    color: #93c5fd;
+    border: 1px solid #2563eb;
+}
+
+.tipo-secundaria {
+    background-color: #132b2d;
+    color: #5eead4;
+    border: 1px solid #0d9488;
+}
+
+.tipo-melee {
+    background-color: #2a161b;
+    color: #fca5a5;
+    border: 1px solid #dc2626;
+}
+
+.tipo-companero {
+    background-color: #1f1933;
+    color: #c4b5fd;
+    border: 1px solid #7c3aed;
+}
+
+/* Mantiene el icono nativo del calendario visible sobre fondo oscuro */
+.campo-form input[type="date"] {
+    color-scheme: dark;
+}
