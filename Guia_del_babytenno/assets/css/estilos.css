@@ -985,3 +985,206 @@ a.btn-pagina:hover {
 .campo-form input[type="date"] {
     color-scheme: dark;
 }
+
+
+/* =======================================================
+   ESTILOS FASE 7 - FILTROS MÚLTIPLES, ORDENACIÓN Y VALORACIONES
+   ======================================================= */
+
+/* Barra de búsqueda, filtros múltiples y ordenación (guias/listar.php) */
+.barra-filtros {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-top: 3px solid #d4af37;
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 26px;
+}
+
+.grid-filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.grid-filtros .campo-form {
+    margin-bottom: 0;
+}
+
+.grid-filtros .campo-form label {
+    font-size: 0.86rem;
+    color: #cbd5e1;
+}
+
+.acciones-filtros {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid #2a374f;
+}
+
+.resumen-filtros-activos {
+    margin-left: auto;
+    color: #d4af37;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Estrellas e insignia de valoración media (listar.php y ver.php) */
+.estrellas-doradas {
+    color: #f5c542;
+    letter-spacing: 1px;
+}
+
+.estrellas-grandes {
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.badge-valoracion {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    color: #e6edf3;
+}
+
+.badge-valoracion.sin-votos {
+    color: #8b949e;
+    font-weight: 500;
+}
+
+/* Sección de valoraciones y comentarios (guias/ver.php) */
+.bloque-valoraciones {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 26px 30px;
+}
+
+.valoraciones-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #2a374f;
+}
+
+.valoraciones-cabecera h3 {
+    color: #d4af37;
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+}
+
+.resumen-puntuacion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    border-radius: 6px;
+    padding: 10px 16px;
+}
+
+.nota-media-grande {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #d4af37;
+    line-height: 1;
+}
+
+.resumen-puntuacion small {
+    color: #9aa7b8;
+    font-size: 0.84rem;
+}
+
+.sin-votos-texto {
+    color: #9aa7b8;
+    font-size: 0.9rem;
+}
+
+/* Formulario de valoración y aviso de voto ya emitido */
+.form-valoracion {
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 26px;
+}
+
+.aviso-ya-valorada {
+    background-color: #16253b;
+    border: 1px solid #2563eb;
+    border-left: 4px solid #2563eb;
+    color: #dbeafe;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 26px;
+    font-size: 0.95rem;
+}
+
+/* Listado de reseñas de la comunidad */
+.lista-valoraciones h4 {
+    color: #e6edf3;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+}
+
+.tarjeta-valoracion {
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+}
+
+.tarjeta-valoracion:last-child {
+    margin-bottom: 0;
+}
+
+.tarjeta-valoracion-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.valoracion-autor,
+.valoracion-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.valoracion-fecha {
+    color: #8b949e;
+    font-size: 0.84rem;
+}
+
+.tarjeta-valoracion-texto {
+    color: #e6edf3;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+.tarjeta-valoracion-sin-texto {
+    color: #8b949e;
+    font-size: 0.9rem;
+}

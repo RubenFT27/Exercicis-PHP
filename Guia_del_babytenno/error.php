@@ -1,4 +1,9 @@
 <?php
+// =======================================================
+// ARCHIVO: error.php
+// FUNCIÓN: Gestor centralizado de errores del sistema.
+// =======================================================
+
 // Definimos el título de la pestaña antes de cargar la cabecera dinámica
 $titulo_pagina = 'Aviso del Sistema';
 require_once 'header.php';
@@ -21,12 +26,15 @@ $errores = [
     'no_logueado'          => 'Debes iniciar sesión para acceder a esta sección.',
     'sin_permisos'         => 'Tu rango actual no tiene permisos para realizar esta acción.',
 
-    // --- Validaciones de Formularios (Guías y Arsenal) ---
+    // --- Validaciones de Formularios (Guías, Arsenal y Valoraciones) ---
     'formato_numero'       => 'Alguno de los valores numéricos introducidos no es válido.',
     'formato_fecha'        => 'La fecha introducida no tiene un formato correcto.',
     'imagen_formato'       => 'Formato de imagen no permitido. Usa únicamente JPG, PNG o WEBP.',
     'imagen_tamano'        => 'La imagen supera el tamaño máximo permitido por el servidor.',
     'imagen_subida'        => 'No se pudo guardar la imagen en el servidor. Inténtalo de nuevo.',
+    // NUEVO FASE 7: Validaciones específicas de valoraciones
+    'estrellas_invalidas'  => 'La valoración debe ser un número entero entre 1 y 5 estrellas.',
+    'comentario_largo'     => 'El comentario supera el límite máximo permitido de 500 caracteres.',
 
     // --- Integridad Relacional y Base de Datos ---
     'categoria_con_guias'  => 'No se puede eliminar esta categoría porque todavía tiene guías asignadas.',
@@ -44,8 +52,9 @@ $mensaje_error = $errores[$codigo] ?? 'Ha ocurrido un error inesperado. Por favo
 $destino_defecto = $esta_logueado ? 'acces.php' : 'index.html';
 $volver = $_GET['volver'] ?? '';
 
-// Solo aceptamos rutas internas limpias acabadas en .php (ej: login.php o guias/crear.php)
-if (preg_match('/^[a-zA-Z0-9_\/-]+\.php$/', $volver)) {
+// NUEVO FASE 7: Aceptamos rutas internas limpias acabadas en .php y, opcionalmente, un ?id= numérico positivo
+// Ejemplos válidos: login.php, guias/listar.php, guias/ver.php?id=1
+if (preg_match('/^[a-zA-Z0-9_\/-]+\.php(\?id=[1-9][0-9]*)?$/', $volver)) {
     $url_retorno = BASE_URL . $volver;
 } else {
     $url_retorno = BASE_URL . $destino_defecto;
