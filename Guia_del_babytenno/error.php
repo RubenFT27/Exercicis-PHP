@@ -32,9 +32,19 @@ $errores = [
     'imagen_formato'       => 'Formato de imagen no permitido. Usa únicamente JPG, PNG o WEBP.',
     'imagen_tamano'        => 'La imagen supera el tamaño máximo permitido por el servidor.',
     'imagen_subida'        => 'No se pudo guardar la imagen en el servidor. Inténtalo de nuevo.',
+    'hueco_invalido'       => 'El hueco de build seleccionado no existe o no es compatible con este tipo de equipamiento.',
+    'polaridad_invalida'   => 'La polaridad seleccionada no es válida.',
+    
     // NUEVO FASE 7: Validaciones específicas de valoraciones
     'estrellas_invalidas'  => 'La valoración debe ser un número entero entre 1 y 5 estrellas.',
     'comentario_largo'     => 'El comentario supera el límite máximo permitido de 500 caracteres.',
+
+// --- Control de Acceso y Roles ---
+    'no_logueado'          => 'Debes iniciar sesión para acceder a esta sección.',
+    'sin_permisos'         => 'Tu rango actual no tiene permisos para realizar esta acción.',
+    'auto_cambio_rol'      => 'No puedes modificar tu propio rol para evitar perder el acceso de administrador.',
+    'auto_eliminacion'     => 'No puedes eliminar tu propia cuenta de administrador mientras tienes la sesión activa.',
+    'rol_invalido'         => 'El rol seleccionado no es válido en el sistema.',
 
     // --- Integridad Relacional y Base de Datos ---
     'categoria_con_guias'  => 'No se puede eliminar esta categoría porque todavía tiene guías asignadas.',

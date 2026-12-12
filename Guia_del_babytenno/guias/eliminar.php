@@ -2,7 +2,7 @@
 // =======================================================
 // ARCHIVO: guias/eliminar.php
 // FUNCIÓN: Confirmación en PHP puro y borrado definitivo de una guía
-//          (registro en BD + imagen física en uploads/).
+//          (registro en BD + portada + galería física en uploads/).
 // PERMISOS: Solo 'lotus' y 'cefalon'.
 // =======================================================
 
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    // A) Recuperamos la guía para verificar que existe y conocer su imagen_url
+    // A) Recuperamos la guía para verificar que existe y conocer su portada
     $stmt_buscar = mysqli_prepare($conexion, "SELECT id, imagen_url FROM guias WHERE id = ?");
     if (!$stmt_buscar) {
         header('Location: ' . BASE_URL . 'error.php?codigo=error_bd&volver=guias/listar.php');
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     mysqli_stmt_bind_param($stmt_buscar, 'i', $id_guia);
     mysqli_stmt_execute($stmt_buscar);
-    $res_buscar = mysqli_stmt_get_result($stmt_buscar);
+    $res_buscar  = mysqli_stmt_get_result($stmt_buscar);
     $guia_borrar = mysqli_fetch_assoc($res_buscar);
     mysqli_stmt_close($stmt_buscar);
 
@@ -39,8 +39,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    // B) Limpiamos primero posibles valoraciones vinculadas a esta guía
-    //    (evita registros huérfanos incluso si no estuviera activa la FK con CASCADE)
+    // B) Recogemos las rutas de la galería ANTES del DELETE
+    //    (al borrar la guía, ON DELETE CASCADE eliminará estas filas en MySQL)
+    $rutas_galeria = [];
+    $stmt_gal = mysqli_prepare($conexion, "SELECT ruta_imagen FROM guias_imagenes WHERE id_guia = ?");
+    if ($stmt_gal) {
+        mysqli_stmt_bind_param($stmt_gal, 'i', $id_guia);
+        mysqli_stmt_execute($stmt_gal);
+        $res_gal = mysqli_stmt_get_result($stmt_gal);
+        while ($fila_gal = mysqli_fetch_assoc($res_gal)) {
+            if (!empty($fila_gal['ruta_imagen'])) {
+                $rutas_galeria[] = $fila_gal['ruta_imagen'];
+            }
+        }
+        mysqli_stmt_close($stmt_gal);
+    }
+
+    // C) Limpiamos primero posibles valoraciones vinculadas a esta guía
     $stmt_val = mysqli_prepare($conexion, "DELETE FROM valoraciones WHERE id_guia = ?");
     if ($stmt_val) {
         mysqli_stmt_bind_param($stmt_val, 'i', $id_guia);
@@ -48,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         mysqli_stmt_close($stmt_val);
     }
 
-    // C) Eliminamos la guía de la tabla principal
+    // D) Eliminamos la guía de la tabla principal (borra guias_imagenes en cascada)
     $stmt_del = mysqli_prepare($conexion, "DELETE FROM guias WHERE id = ?");
     if (!$stmt_del) {
         header('Location: ' . BASE_URL . 'error.php?codigo=error_bd&volver=guias/listar.php');
@@ -60,8 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mysqli_stmt_execute($stmt_del)) {
         mysqli_stmt_close($stmt_del);
 
-        // D) Si el DELETE en MySQL tuvo éxito, borramos también la portada del disco
-        //    (solo si está dentro de uploads/ y no es una imagen por defecto)
+        // E) Si el DELETE en MySQL tuvo éxito, borramos la portada del disco
         $imagen_url = $guia_borrar['imagen_url'] ?? '';
         if (
             strpos($imagen_url, 'uploads/') === 0 &&
@@ -70,6 +84,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ruta_fisica = dirname(__DIR__) . '/' . $imagen_url;
             if (file_exists($ruta_fisica)) {
                 unlink($ruta_fisica);
+            }
+        }
+
+        // F) Borramos del disco todas las capturas adicionales de la galería
+        foreach ($rutas_galeria as $ruta_foto) {
+            if (strpos($ruta_foto, 'uploads/') === 0) {
+                $ruta_fisica_foto = dirname(__DIR__) . '/' . $ruta_foto;
+                if (file_exists($ruta_fisica_foto)) {
+                    unlink($ruta_fisica_foto);
+                }
             }
         }
 
@@ -93,10 +117,11 @@ if ($id_guia <= 0) {
     exit;
 }
 
-// Cargamos los datos visibles de la guía para que el moderador confirme qué va a borrar
+// Cargamos los datos visibles de la guía y cuántas imágenes tiene en su galería
 $sql = "SELECT g.id, g.titulo, g.resumen, g.imagen_url, g.dificultad, g.fecha_publicacion,
                c.nombre AS nombre_categoria,
-               u.nombre AS nombre_autor
+               u.nombre AS nombre_autor,
+               (SELECT COUNT(*) FROM guias_imagenes gi WHERE gi.id_guia = g.id) AS total_galeria
         FROM guias g
         INNER JOIN categorias c ON g.id_categoria = c.id
         INNER JOIN usuarios u ON g.id_autor = u.id
@@ -147,8 +172,8 @@ require_once '../header.php';
 <section class="caja-confirmacion">
     <h3>¿Estás seguro de que quieres eliminar esta guía?</h3>
     <p>
-        Esta acción eliminará permanentemente la guía del catálogo, sus valoraciones asociadas
-        y su archivo de portada del servidor. <strong>No se puede deshacer.</strong>
+        Esta acción eliminará permanentemente la guía del catálogo, sus valoraciones asociadas,
+        su portada y todas las imágenes de su galería del servidor. <strong>No se puede deshacer.</strong>
     </p>
 
     <div class="resumen-confirmacion">
@@ -166,6 +191,7 @@ require_once '../header.php';
         <p class="tarjeta-guia-autor">
             Autor: <strong><?php echo htmlspecialchars($guia['nombre_autor']); ?></strong>
             &middot; Publicada el <?php echo $fecha_fmt; ?>
+            &middot; Fotos en galería: <strong><?php echo (int) $guia['total_galeria']; ?></strong>
         </p>
 
         <?php if ($tiene_img): ?>

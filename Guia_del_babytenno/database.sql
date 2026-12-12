@@ -59,14 +59,38 @@ CREATE TABLE arsenal (
     nombre_objeto VARCHAR(100) NOT NULL,
     maestria_req TINYINT UNSIGNED NOT NULL DEFAULT 0,
     formas_instaladas TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    tiene_catalizador TINYINT(1) NOT NULL DEFAULT 0 AFTER formas_instaladas,
     fecha_adquisicion DATE NOT NULL,
     -- Si se borra el usuario, se vacía su arsenal automáticamente (CASCADE)
     CONSTRAINT fk_arsenal_usuario FOREIGN KEY (id_usuario) 
         REFERENCES usuarios(id) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
+ALTER TABLE arsenal
+    ADD COLUMN tiene_catalizador TINYINT(1) NOT NULL DEFAULT 0 AFTER formas_instaladas;
+
 -- -------------------------------------------------------
--- TABLA 5: valoraciones
+-- TABLA 5: builds de arsenal
+-- -------------------------------------------------------
+
+
+CREATE TABLE IF NOT EXISTS arsenal_builds (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_arsenal INT NOT NULL,
+    tipo_hueco ENUM('aura', 'guardia', 'exilus', 'mod', 'arcano') NOT NULL,
+    posicion TINYINT UNSIGNED NOT NULL,
+    polaridad_hueco ENUM('Ninguna', 'Madurai', 'Vazarin', 'Naramon', 'Zenurik', 'Unairu', 'Penjaga', 'Umbra', 'Universal') NOT NULL DEFAULT 'Ninguna',
+    nombre_mod VARCHAR(100) NOT NULL,
+    rango TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    coste_base TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    polaridad_mod ENUM('Ninguna', 'Madurai', 'Vazarin', 'Naramon', 'Zenurik', 'Unairu', 'Penjaga', 'Umbra') NOT NULL DEFAULT 'Ninguna',
+    CONSTRAINT fk_build_arsenal FOREIGN KEY (id_arsenal)
+        REFERENCES arsenal(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT uk_arsenal_hueco UNIQUE (id_arsenal, tipo_hueco, posicion)
+) ENGINE=InnoDB;
+
+-- -------------------------------------------------------
+-- TABLA 6: valoraciones
 -- -------------------------------------------------------
 CREATE TABLE valoraciones (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -82,6 +106,17 @@ CREATE TABLE valoraciones (
     -- Impide que un mismo usuario valore dos veces la misma guía
     CONSTRAINT uk_usuario_guia UNIQUE (id_usuario, id_guia)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS guias_imagenes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_guia INT NOT NULL,
+    ruta_imagen VARCHAR(255) NOT NULL,
+    pie_foto VARCHAR(150) NULL,
+    orden TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    CONSTRAINT fk_img_guia FOREIGN KEY (id_guia)
+        REFERENCES guias(id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
 
 -- =======================================================
 -- INSERCIÓN DE DATOS DE EJEMPLO (10 registros exactos)

@@ -20,10 +20,11 @@ $usuario_id = (int) $_SESSION['usuario_id'];
 // Filtramos estrictamente por id_usuario = ? para garantizar el aislamiento
 // entre cuentas: cada jugador solo ve su propio equipamiento.
 $objetos = [];
-$sql = "SELECT id, tipo, nombre_objeto, maestria_req, formas_instaladas, fecha_adquisicion
-        FROM arsenal
-        WHERE id_usuario = ?
-        ORDER BY fecha_adquisicion DESC, id DESC";
+$sql = "SELECT a.id, a.tipo, a.nombre_objeto, a.maestria_req, a.formas_instaladas, a.tiene_catalizador, a.fecha_adquisicion, 
+        (SELECT COUNT(*) FROM arsenal_builds b WHERE b.id_arsenal = a.id) AS total_build
+        FROM arsenal a
+        WHERE a.id_usuario = ?
+        ORDER BY a.fecha_adquisicion DESC, a.id DESC";
 
 $stmt = mysqli_prepare($conexion, $sql);
 if (!$stmt) {
@@ -85,10 +86,11 @@ require_once '../header.php';
     </div>
     <div class="acciones-modulo">
         <a href="<?php echo BASE_URL; ?>arsenal/agregar.php" class="btn-primario">Añadir Equipo</a>
-        <!-- ESPACIO RESERVADO FASE 8: Botón Exportar a CSV (arsenal/exportar.php) -->
+        <?php if (!empty($objetos)): ?>
+            <a href="<?php echo BASE_URL; ?>arsenal/exportar.php" class="btn-secundario">Exportar a CSV</a>
+        <?php endif; ?>
         <a href="<?php echo BASE_URL; ?>acces.php" class="btn-secundario">Volver al Panel</a>
-    </div>
-</section>
+    </div></section>
 
 <?php if ($aviso_exito !== ''): ?>
     <div class="aviso-exito">
@@ -135,6 +137,7 @@ require_once '../header.php';
                         <th>Nombre del objeto</th>
                         <th>Maestría req.</th>
                         <th>Formas</th>
+                        <th>Build</th>
                         <th>Fecha de adquisición</th>
                         <th>Acciones</th>
                     </tr>
@@ -163,9 +166,17 @@ require_once '../header.php';
                                 </span>
                             </td>
                             <td>
+                                <span class="badge-contador">
+                                    <?php echo (int) $item['total_build']; ?> equip.
+                                </span>
+                            </td>
+                            <td>
                                 <?php echo $fecha_fmt; ?>
                             </td>
                             <td class="celda-acciones">
+                                <a href="<?php echo BASE_URL; ?>arsenal/inspeccionar.php?id=<?php echo (int) $item['id']; ?>" class="btn-tabla btn-tabla-primario">
+                                    Inspeccionar
+                                </a>
                                 <a href="<?php echo BASE_URL; ?>arsenal/editar.php?id=<?php echo (int) $item['id']; ?>" class="btn-tabla">
                                     Editar
                                 </a>

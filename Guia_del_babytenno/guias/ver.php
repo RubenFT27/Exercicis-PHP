@@ -1,8 +1,8 @@
 <?php
 // =======================================================
 // ARCHIVO: guias/ver.php
-// FUNCIÓN: Vista detallada de una guía + sistema de valoraciones
-//          (1 a 5 estrellas y comentarios de la comunidad).
+// FUNCIÓN: Vista detallada de una guía + galería de múltiples
+//          imágenes (guias_imagenes) + sistema de valoraciones.
 // PERMISOS: Todos los roles logueados (acciones extra para lotus/cefalon).
 // =======================================================
 
@@ -142,7 +142,31 @@ if (!$guia) {
 }
 
 // -------------------------------------------------------
-// 5. CONSULTAS DE VALORACIONES (MEDIA, ESTADO DEL USUARIO Y RESEÑAS)
+// 5. CONSULTA DE LA GALERÍA DE IMÁGENES ADICIONALES (1:N)
+// -------------------------------------------------------
+// Recuperamos las capturas ordenadas y verificamos con file_exists() que existan en disco
+$imagenes_galeria = [];
+$sql_gal = "SELECT id, ruta_imagen, pie_foto
+            FROM guias_imagenes
+            WHERE id_guia = ?
+            ORDER BY orden ASC, id ASC";
+$stmt_gal = mysqli_prepare($conexion, $sql_gal);
+if ($stmt_gal) {
+    mysqli_stmt_bind_param($stmt_gal, 'i', $id_guia);
+    mysqli_stmt_execute($stmt_gal);
+    $res_gal = mysqli_stmt_get_result($stmt_gal);
+
+    while ($fila_img = mysqli_fetch_assoc($res_gal)) {
+        $ruta_fisica_gal = dirname(__DIR__) . '/' . $fila_img['ruta_imagen'];
+        if (!empty($fila_img['ruta_imagen']) && file_exists($ruta_fisica_gal)) {
+            $imagenes_galeria[] = $fila_img;
+        }
+    }
+    mysqli_stmt_close($stmt_gal);
+}
+
+// -------------------------------------------------------
+// 6. CONSULTAS DE VALORACIONES (MEDIA, ESTADO DEL USUARIO Y RESEÑAS)
 // -------------------------------------------------------
 
 // A) Media de estrellas y total de valoraciones de esta guía
@@ -156,8 +180,8 @@ $stmt_res = mysqli_prepare($conexion, $sql_resumen);
 if ($stmt_res) {
     mysqli_stmt_bind_param($stmt_res, 'i', $id_guia);
     mysqli_stmt_execute($stmt_res);
-    $res_resumen = mysqli_stmt_get_result($stmt_res);
-    $fila_res    = mysqli_fetch_assoc($res_resumen);
+    $res_resumen        = mysqli_stmt_get_result($stmt_res);
+    $fila_res           = mysqli_fetch_assoc($res_resumen);
     $total_valoraciones = (int) ($fila_res['total'] ?? 0);
     $media_estrellas    = (float) ($fila_res['media'] ?? 0);
     mysqli_stmt_close($stmt_res);
@@ -209,7 +233,7 @@ function renderizar_estrellas(float $puntuacion): string
 }
 
 // -------------------------------------------------------
-// 6. PREPARACIÓN DE DATOS PARA LA VISTA
+// 7. PREPARACIÓN DE DATOS PARA LA VISTA
 // -------------------------------------------------------
 $mensajes_ok = [
     'creada'   => '¡Guía publicada correctamente en el catálogo!',
@@ -218,7 +242,7 @@ $mensajes_ok = [
 ];
 $aviso_exito = $mensajes_ok[$_GET['msg'] ?? ''] ?? '';
 
-// Verificación física de la imagen para evitar iconos rotos en pantalla
+// Verificación física de la portada para evitar iconos rotos en pantalla
 $ruta_img    = !empty($guia['imagen_url']) ? $guia['imagen_url'] : 'assets/img/default_guide.jpg';
 $ruta_fisica = dirname(__DIR__) . '/' . $ruta_img;
 
@@ -232,7 +256,7 @@ $tiene_imagen_real = file_exists($ruta_fisica);
 $clase_dif = 'dif-' . strtolower($guia['dificultad']);
 $fecha_fmt = date('d/m/Y H:i', strtotime($guia['fecha_publicacion']));
 
-// 7. Cargamos la cabecera dinámica usando el título de la guía en la pestaña
+// 8. Cargamos la cabecera dinámica usando el título de la guía en la pestaña
 $titulo_pagina = $guia['titulo'];
 require_once '../header.php';
 ?>
@@ -313,6 +337,37 @@ require_once '../header.php';
     <div class="articulo-guia-contenido">
         <?php echo nl2br(htmlspecialchars($guia['contenido'])); ?>
     </div>
+
+    <?php if (!empty($imagenes_galeria)): ?>
+        <!-- GALERÍA DE IMÁGENES ADICIONALES (TABLA guias_imagenes - SIN JAVASCRIPT) -->
+        <div class="galeria-guia">
+            <h3>Galería de capturas (<?php echo count($imagenes_galeria); ?>)</h3>
+            <p class="subtitulo-modulo">Pulsa sobre cualquier imagen para verla a tamaño completo en una nueva pestaña.</p>
+
+            <div class="grid-galeria">
+                <?php foreach ($imagenes_galeria as $indice => $img): ?>
+                    <figure class="item-galeria">
+                        <a
+                            href="<?php echo BASE_URL . htmlspecialchars($img['ruta_imagen']); ?>"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img
+                                src="<?php echo BASE_URL . htmlspecialchars($img['ruta_imagen']); ?>"
+                                alt="<?php echo htmlspecialchars($img['pie_foto'] ?: ('Captura ' . ($indice + 1) . ' de ' . $guia['titulo'])); ?>"
+                                class="img-galeria"
+                            >
+                        </a>
+                        <?php if (!empty($img['pie_foto'])): ?>
+                            <figcaption class="pie-galeria">
+                                <?php echo htmlspecialchars($img['pie_foto']); ?>
+                            </figcaption>
+                        <?php endif; ?>
+                    </figure>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
 </article>
 
 <!-- BLOQUE FASE 7: SISTEMA DE VALORACIONES (1-5 ESTRELLAS) Y COMENTARIOS -->

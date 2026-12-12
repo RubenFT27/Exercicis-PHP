@@ -1188,3 +1188,707 @@ a.btn-pagina:hover {
     color: #8b949e;
     font-size: 0.9rem;
 }
+
+/* =======================================================
+   ESTILOS FASE 8 (PARTE 1) - ESTADÍSTICAS Y BARRAS CSS PURO
+   ======================================================= */
+
+.grid-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-grafica {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 20px 22px;
+}
+
+.tarjeta-grafica h4 {
+    color: #d4af37;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+}
+
+.lista-barras {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.item-barra {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.barra-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.barra-etiqueta {
+    color: #e6edf3;
+    font-weight: 500;
+}
+
+.barra-valor {
+    color: #9aa7b8;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.barra-pista {
+    width: 100%;
+    height: 12px;
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barra-relleno {
+    height: 100%;
+    border-radius: 999px;
+    min-width: 0;
+}
+
+/* Colores de barras coherentes con los roles y la paleta */
+.barra-lotus,
+.barra-dorada {
+    background-color: #d4af37;
+}
+
+.barra-cefalon,
+.barra-azul {
+    background-color: #2563eb;
+}
+
+.barra-babytenno {
+    background-color: #64748b;
+}
+
+/* Barras compactas dentro de la tabla de equipamiento popular */
+.celda-barra {
+    min-width: 170px;
+}
+
+.barra-compacta {
+    height: 9px;
+    margin-bottom: 4px;
+}
+
+.texto-barra-compacta {
+    font-size: 0.8rem;
+    color: #9aa7b8;
+}
+
+/* =======================================================
+   ESTILOS FASE 8 (PARTE 2) - GESTIÓN DE USUARIOS (admin/usuarios.php)
+   ======================================================= */
+
+.aviso-info {
+    background-color: #17253d;
+    border: 1px solid #2563eb;
+    color: #93c5fd;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.fila-propia {
+    background-color: rgba(212, 175, 55, 0.08);
+}
+
+.etiqueta-propia {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: #2a374f;
+    color: #d4af37;
+    font-size: 0.72rem;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+.celda-actividad {
+    color: #9aa7b8;
+    font-size: 0.86rem;
+    white-space: nowrap;
+}
+
+.texto-protegido {
+    color: #9aa7b8;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.form-rol-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.select-rol {
+    padding: 6px 10px;
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    border-radius: 5px;
+    color: #e6edf3;
+    font-size: 0.86rem;
+}
+
+.select-rol:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+.btn-tabla-primario {
+    background-color: #d4af37;
+    color: #0f141e;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-tabla-primario:hover {
+    background-color: #e5c453;
+}
+
+/* Barra de filtros y acciones de admin/usuarios.php */
+.barra-filtros-usuarios {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+}
+
+.form-filtros-usuarios {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-filtro label {
+    font-size: 0.85rem;
+    color: #9aa7b8;
+    font-weight: 500;
+}
+
+.campo-filtro input,
+.campo-filtro select {
+    padding: 9px 12px;
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    border-radius: 5px;
+    color: #e6edf3;
+    font-size: 0.92rem;
+}
+
+.campo-filtro input:focus,
+.campo-filtro select:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+.acciones-filtro-usuarios {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.celda-gestion-usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+@media (max-width: 768px) {
+    .form-filtros-usuarios {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =======================================================
+   ESTILOS FASE 8 (PARTE 3) - MERCADO DE MAROO (mercado/maroo.php)
+   ======================================================= */
+
+.buscador-mercado {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.form-mercado {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.chips-ejemplos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #2a374f;
+}
+
+.etiqueta-chips {
+    font-size: 0.84rem;
+    color: #9aa7b8;
+    margin-right: 4px;
+}
+
+.chip-objeto {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    color: #e6edf3;
+    text-decoration: none;
+    font-size: 0.82rem;
+}
+
+.chip-objeto:hover {
+    border-color: #d4af37;
+    color: #d4af37;
+}
+
+.aviso-error-mercado {
+    background-color: #2a161b;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.aviso-error-mercado h3 {
+    color: #fca5a5;
+    margin-bottom: 8px;
+}
+
+.cabecera-cotizacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.meta-api {
+    font-size: 0.84rem;
+    color: #9aa7b8;
+}
+
+.badge-platinum {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background-color: rgba(212, 175, 55, 0.16);
+    border: 1px solid #d4af37;
+    color: #f3d26b;
+    font-weight: bold;
+    font-size: 0.88rem;
+    white-space: nowrap;
+}
+
+.badge-ingame {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: #14532d;
+    color: #86efac;
+    font-size: 0.7rem;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+.codigo-susurro {
+    display: inline-block;
+    background-color: #0f141e;
+    border: 1px solid #2a374f;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    .form-mercado {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+/* =======================================================
+   ESTILOS FASE 8 (PARTE 5) - INSPECTOR DE BUILDS (arsenal/inspeccionar.php)
+   ======================================================= */
+
+.titulo-inspeccion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 6px 0 4px 0;
+}
+
+.texto-dorado {
+    color: #d4af37;
+}
+
+/* Panel superior de capacidad y Reactor/Catalizador */
+.panel-capacidad {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+}
+
+.capacidad-info-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.texto-capacidad-ok {
+    color: #4ade80;
+}
+
+.texto-capacidad-excedida {
+    color: #f87171;
+}
+
+.barra-capacidad {
+    height: 14px;
+}
+
+.barra-capacidad-ok {
+    background-color: #22c55e;
+}
+
+.barra-excedida {
+    background-color: #dc2626;
+}
+
+.alerta-capacidad {
+    margin-top: 10px;
+    color: #fca5a5;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Botón Reactor / Catalizador Orokin */
+.btn-orokin {
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #2a374f;
+}
+
+.orokin-activo {
+    background-color: rgba(212, 175, 55, 0.2);
+    border-color: #d4af37;
+    color: #f3d26b;
+}
+
+.orokin-inactivo {
+    background-color: #0f141e;
+    color: #9aa7b8;
+}
+
+.btn-orokin:hover {
+    border-color: #d4af37;
+}
+
+/* Tablero principal estilo Overframe */
+.tablero-overframe {
+    background-color: #121926;
+    border: 1px solid #2a374f;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 26px;
+}
+
+.leyenda-tablero {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: #9aa7b8;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #222e42;
+}
+
+.fila-superior-build {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 240px));
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.grid-mods-build {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.grid-mods-companero {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.fila-arcanos-build {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 240px));
+    justify-content: center;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #222e42;
+}
+
+/* Tarjeta individual de hueco */
+.hueco-card {
+    background-color: #161f2e;
+    border: 1px solid #2a374f;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 124px;
+}
+
+.hueco-vacio {
+    background-color: #0f141e;
+    border-style: dashed;
+    border-color: #334155;
+}
+
+.hueco-ocupado.hueco-aura,
+.hueco-ocupado.hueco-guardia {
+    border-top: 3px solid #22c55e;
+}
+
+.hueco-ocupado.hueco-exilus {
+    border-top: 3px solid #a855f7;
+}
+
+.hueco-ocupado.hueco-mod {
+    border-top: 3px solid #3b82f6;
+}
+
+.hueco-ocupado.hueco-arcano {
+    border: 1px solid #d4af37;
+    background-color: #1d1a14;
+}
+
+.hueco-activo {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+}
+
+.hueco-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.hueco-etiqueta {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #9aa7b8;
+    font-weight: 600;
+}
+
+/* Badges de coste y polaridad */
+.badge-coste {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.coste-neutro {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+}
+
+.coste-coincide {
+    background-color: #14532d;
+    color: #86efac;
+    border: 1px solid #22c55e;
+}
+
+.coste-penaliza {
+    background-color: #450a0a;
+    color: #fca5a5;
+    border: 1px solid #dc2626;
+}
+
+.coste-arcano {
+    background-color: rgba(212, 175, 55, 0.18);
+    color: #f3d26b;
+    border: 1px solid #d4af37;
+}
+
+.simbolo-pol {
+    font-family: monospace;
+    font-size: 0.82rem;
+}
+
+.hueco-cuerpo {
+    margin-bottom: 10px;
+}
+
+.hueco-cuerpo-vacio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.texto-hueco-vacio {
+    font-size: 0.82rem;
+    color: #64748b;
+    font-style: italic;
+}
+
+.hueco-nombre {
+    display: block;
+    color: #f8fafc;
+    font-size: 0.94rem;
+    margin-bottom: 4px;
+    word-break: break-word;
+}
+
+.hueco-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.76rem;
+    color: #9aa7b8;
+}
+
+.badge-polaridad-slot {
+    color: #cbd5e1;
+}
+
+/* Acciones dentro de cada hueco */
+.hueco-acciones {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: auto;
+}
+
+.form-inline-hueco {
+    margin: 0;
+}
+
+.btn-hueco {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.76rem;
+    text-decoration: none;
+    background-color: #233046;
+    color: #e6edf3;
+    border: 1px solid #334155;
+    cursor: pointer;
+}
+
+.btn-hueco:hover {
+    border-color: #d4af37;
+    color: #d4af37;
+}
+
+.btn-hueco-equipar {
+    width: 100%;
+    text-align: center;
+    background-color: #161f2e;
+}
+
+.btn-hueco-peligro {
+    background-color: #2a161b;
+    border-color: #7f1d1d;
+    color: #fca5a5;
+}
+
+.btn-hueco-peligro:hover {
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+/* Editor inferior en 3 columnas para coste + polaridades */
+.editor-hueco {
+    border-top: 3px solid #d4af37;
+}
+
+.fila-tres-columnas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 960px) {
+    .grid-mods-build,
+    .grid-mods-companero {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .fila-tres-columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 540px) {
+    .grid-mods-build,
+    .grid-mods-companero {
+        grid-template-columns: 1fr;
+    }
+}
